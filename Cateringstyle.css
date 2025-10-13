@@ -345,48 +345,121 @@ footer {
 
 /* ---------------- CONTACT FORM ---------------- */
 
+/* 🌟 Section Background */
 #contact-form {
-  background: #fafafa;
+  background: linear-gradient(to right, #fff8f3, #ffffff);
+  font-family: 'Poppins', sans-serif;
+  padding: 60px 0;
+  height: auto;
 }
 
-.card {
-  border-radius: 15px;
+/* 🌟 Card Styling */
+#contact-form .card {
+  border-radius: 20px;
+  background: #ffffff;
+  transition: all 0.3s ease-in-out;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
-.card h3 {
+#contact-form .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* 🌟 Heading */
+#contact-form h3 {
   font-weight: 600;
+  color: #FD7920;
+  letter-spacing: 1px;
 }
 
-.form-control,
-.form-select {
-  border-radius: 10px;
+/* 🌟 Labels */
+#contact-form label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+/* 🌟 Input & Select */
+#contact-form .form-control,
+#contact-form .form-select,
+#contact-form textarea {
+  border-radius: 12px;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
   transition: all 0.3s ease;
+  width: 100%;
 }
 
-.form-control:focus,
-.form-select:focus {
+#contact-form .form-control:focus,
+#contact-form .form-select:focus,
+#contact-form textarea:focus {
   border-color: #FD7920;
-  box-shadow: 0 0 8px rgba(253, 121, 32, 0.3);
+  box-shadow: 0 0 8px rgba(253, 121, 32, 0.4);
+  outline: none;
 }
 
-button[type="submit"] {
+/* 🌟 Error States */
+#contact-form .is-invalid {
+  border-color: red !important;
+  box-shadow: none;
+}
+
+#contact-form .invalid-feedback,
+#contact-form #guestsError {
+  font-size: 13px;
+  color: red;
+  margin-top: 5px;
+}
+
+/* 🌟 Textarea */
+#contact-form .textarea {
+  resize: none;
+  min-height: 100px;
+  max-height: 300px;
+}
+
+/* 🌟 Submit Button */
+#contact-form button {
   background: #FD7920;
-  color: #fff;
   border: none;
+  color: #fff;
   border-radius: 30px;
-  font-weight: 600;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 500;
   transition: all 0.3s ease;
 }
 
-button[type="submit"]:hover {
-  background: #e66b0f;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+#contact-form button:hover {
+  background: #e56a15;
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(253, 121, 32, 0.4);
 }
 
-/* ---------------- ANIMATIONS ---------------- */
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
+/* 🌟 Responsive Fixes */
+@media (max-width: 768px) {
+  #contact-form .card-body {
+    padding: 30px 20px;
+  }
+  #contact-form h3 {
+    font-size: 22px;
+  }
+  #contact-form button {
+    width: 100%;
+    padding: 12px;
+  }
 }
+
+@media (max-width: 576px) {
+  #contact-form h3 {
+    font-size: 20px;
+  }
+  #contact-form label {
+    font-size: 14px;
+  }
+}
+
+

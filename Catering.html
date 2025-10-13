@@ -48,6 +48,8 @@
           <li class="nav-item"><a class="nav-link" href="Contact .html">Contact</a></li>
 
           <li class="nav-item"><a class="nav-link" href="FeedBack.html">Feedback</a></li>
+          <li class="nav-item position-relative"><a class="nav-link" href="AddToCart.html">Cart<i class="fas fa-shopping-cart"></i></a>
+          </li>
         </ul>
       </div>
     </div>
@@ -338,64 +340,83 @@
                     </select>
                   </div>
                 </div>
-                <div class="row">
-                  <div class="col-md-6 mb-3">
-                    <label for="event-date" class="form-label">Event Date</label>
-                    <input type="date" class="form-control" id="event-date" required>
-                  </div>
-                  <div class="col-md-6 mb-3">
-                    <label for="guests" class="form-label">Number of Guests</label>
-                    <input type="number" class="form-control" id="guests" min="1" required>
-                  </div>
+                <div class="col-md-6 mb-3">
+                  <label for="event-date" class="form-label">Event Date</label>
+                  <input type="date" class="form-control" id="event-date" required>
                 </div>
-                <div class="mb-3">
-                  <label for="message" class="form-label">Additional Details</label>
-                  <textarea class="form-control" id="message" rows="4"
-                    placeholder="Tell us about your event, dietary requirements, or any special requests..."></textarea>
+
+
+                <div class="col-md-6 mb-3">
+                  <label for="guests" class="form-label">
+                    Number of Guests
+                    <span style="font-size: 12px; color: #FD7920;">(minimum 50 guests)</span>
+                  </label>
+                  <input type="number" class="form-control" id="guests" min="1" required>
+                  <small id="guestsError" class="text-danger d-none">Minimum 50 guests required.</small>
                 </div>
-                <div class="text-center">
-                  <button type="submit" class="btn  btn-lg px-5">Submit Request</button>
-                </div>
-              </form>
             </div>
+            
+            <div class="mb-3">
+              <label for="message" class="form-label">Additional Details</label>
+              <textarea class="form-control" id="message" rows="4"
+                placeholder="Tell us about your event, dietary requirements, or any special requests..."></textarea>
+            </div>
+          
+            <div class="text-center">
+              <button type="submit" class="btn  btn-lg px-5">Submit Request</button>
+            </div>
+            </form>
           </div>
         </div>
       </div>
     </div>
+    </div>
   </section>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-      // 🔄 Scroll Animation
-      function animateOnScroll() {
-        document.querySelectorAll(".service-card, .gallery-item, .process-step").forEach(el => {
-          if (el.getBoundingClientRect().top < window.innerHeight * 0.8) el.classList.add("animate");
-        });
-      }
-      window.addEventListener("scroll", animateOnScroll);
-      animateOnScroll();
-
-      // ✅ Name Validation
-      let form = document.getElementById("cateringForm");
-      let nameInput = document.getElementById("name");
-
-      nameInput.oninput = () => {
-        nameInput.classList.toggle("is-invalid", /\d/.test(nameInput.value) || nameInput.value.replace(/[^a-zA-Z]/g, "").length < 3);
-      };
-
-      // 📩 Submit
-      form.onsubmit = e => {
-        e.preventDefault();
-        if (nameInput.classList.contains("is-invalid") || nameInput.value.trim() === "") {
-          nameInput.focus();
-          return;
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Scroll Animation
+    function animateOnScroll() {
+      document.querySelectorAll(".service-card, .gallery-item, .process-step").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.8) {
+          el.classList.add("animate");
         }
-        alert("Thank you for your catering request! We will contact you soon.");
-        form.reset();
-      };
+      });
+    }
+    window.addEventListener("scroll", animateOnScroll);
+    animateOnScroll();
+
+    // Form Validation
+    let form = document.getElementById("cateringForm");
+    let nameInput = document.getElementById("name");
+    let nameError = document.getElementById("nameError");
+
+    nameInput.addEventListener("input", () => {
+      let value = nameInput.value.trim();
+      if (/\d/.test(value)) {
+        nameError.textContent = "Name cannot contain numbers.";
+        nameError.classList.remove("d-none");
+        nameInput.classList.add("is-invalid");
+      } else if (value.replace(/[^a-zA-Z]/g, "").length < 3) {
+        nameError.textContent = "Name must be at least 3 letters.";
+        nameError.classList.remove("d-none");
+        nameInput.classList.add("is-invalid");
+      } else {
+        nameError.textContent = "";
+        nameError.classList.add("d-none");
+        nameInput.classList.remove("is-invalid");
+      }
     });
-  </script>
+
+    // Event Date Default: Today
+    const dateInput = document.getElementById("event-date");
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.value = today;  // Default aaj ki date
+    dateInput.min = today;    // Sirf aaj aur future dates allow
+  });
+</script>
+
+
 
 
 

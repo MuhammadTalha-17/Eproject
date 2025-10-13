@@ -45,6 +45,8 @@
           <li class="nav-item"><a class="nav-link" href="Recipe.html">Recipes</a></li>
           <li class="nav-item"><a class="nav-link" href="Contact .html">Contact</a></li>
           <li class="nav-item"><a class="nav-link" href="FeedBack.html">Feedback</a></li>
+          <li class="nav-item position-relative"><a class="nav-link" href="AddToCart.html">Cart<i class="fas fa-shopping-cart"></i></a>
+          </li>
         </ul>
 
       </div>
@@ -52,7 +54,7 @@
   </nav>
 
 
- 
+
 
   <div id="heroSlider" class="carousel slide carousel-fade hero-slider" data-bs-ride="carousel">
     <div class="carousel-indicators">
@@ -292,8 +294,27 @@
     </div>
   </footer>
 
-  
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  // --- Update cart count badge ---
+  function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-count").textContent = cart.length;
+  }
+
+  // --- Add item to cart ---
+  function addToCart(product) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount(); // update after adding
+  }
+
+  // Page load hone par cart count update ho jaye
+  document.addEventListener("DOMContentLoaded", updateCartCount);
+</script>
+
 </body>
 
 </html>
